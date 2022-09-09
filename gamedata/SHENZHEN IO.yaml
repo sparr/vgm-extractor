@@ -1,0 +1,6 @@
+---
+game_name: SHENZHEN IO
+game_folder: SHENZHEN IO
+extract_steps:
+- filespec: Content/music/*.ogg
+- filespec: Content/icon.png
