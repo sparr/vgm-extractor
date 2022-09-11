@@ -27,6 +27,9 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **xsb_offset** *int* Byte offset into the XSB file where file names start
   * **zipfile** *string* A zip file to be unzipped
   * **zipfilespec** *string or [string,...]* A glob pattern of files to extract from the zip file in the same step, or a list of patterns
+  * **assetsfile** *string* A Unity `.assets` file from which to extract audio clips
+  * **assetsfilespec** *string or [string,...]* A glob pattern of exported asset paths, relative to the exported `Assets` folder, to keep, or a list of patterns
+  * **assetsexcludespec** *string* A glob pattern of exported asset paths, relative to the exported `Assets` folder, to discard
 
 ### Python Files
 
