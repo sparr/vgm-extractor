@@ -16,7 +16,7 @@ YAML files describe how to extract music from the game, using a variety of commo
 #### Data
 
 * **game_name** *string* The full name of the game, suitable for metadata tagging
-* **game_folder** *string* The name of the game directory under steamapps/common or Program Files or similar
+* **game_folder** *string or [string,...]* The name of the game directory under steamapps/common or Program Files or similar, or a list of names from which the first one found will be used
 * **extract_steps** *[]* Steps to be taken in order to extract music from the game folder
   * **filespec** *string or [string,...]* A glob pattern (like "music/*.mp3") of files to copy, or a list of patterns from which only the first one will be used (with `--format`, the first one with that extension and any matches)
   * **strip_glob_path** *string* Disable the default behavior of putting all the files in the same directory, stripping only the directory(s) specified in this option
@@ -28,8 +28,8 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **zipfile** *string* A zip file to be unzipped
   * **zipfilespec** *string or [string,...]* A glob pattern of files to extract from the zip file in the same step, or a list of patterns
   * **assetsfile** *string* A Unity `.assets` file from which to extract audio clips
-  * **assetsfilespec** *string or [string,...]* A glob pattern of exported asset paths, relative to the exported `Assets` folder, to keep, or a list of patterns
-  * **assetsexcludespec** *string* A glob pattern of exported asset paths, relative to the exported `Assets` folder, to discard
+  * **assetsfilespec** *string or [string,...]* A glob pattern of asset names to extract, or a list of patterns
+  * **assetsexcludespec** *string or [string,...]* A glob pattern of asset names not to extract, or a list of patterns
 
 ### Python Files
 
@@ -37,10 +37,10 @@ Occasionally a game requires custom logic, and this will be found in the python 
 
 #### Functions
 
-Each python file is loaded as a module, and should contain top level functions. Each function should take a single dict argument with the following keys:
+Each python file is loaded as a module, and should contain top level functions. Each function should take the following arguments:
 
-* **output_game_path** *Path* path to the base folder where extracted files for this game should go
-* **game_folder** *Path* path to the installed game folder
+* **config** *Config* global configuration, including `gamedata` and `steam_library_paths`
 * **args** *argparse.Namespace* parsed command line arguments from the original vgm-extractor invocation
+* **gameconfig** *GameConfig* per-game configuration, including `gamename`, `game_folder` (path to the installed game folder), and `output_game_path` (path to the base folder where extracted files for this game should go)
 
 Each function may return a subprocess.CompletedProcess
