@@ -130,6 +130,8 @@ class AssetsfileStep(Step):
             assetsfilespec = [assetsfilespec]
         if not isinstance(assetsexcludespec, list):
             assetsexcludespec = [assetsexcludespec]
+        # TODO support image assets to find album art
+        # TODO support video assets for music videos and audio extraction
         def asset_filter(obj):
             if obj.type == ClassIDType.AudioClip:
                 if obj.m_Length and obj.m_Length < args.minduration:
