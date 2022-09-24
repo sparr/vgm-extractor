@@ -31,6 +31,13 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **assetsfile** *string* A Unity `.assets` file from which to extract audio clips
   * **assetsfilespec** *string or [string,...]* A glob pattern of asset names to extract, or a list of patterns
   * **assetsexcludespec** *string or [string,...]* A glob pattern of asset names not to extract, or a list of patterns
+  * **quickbmsscript** *string* The name of a quickbms script in [src/scripts](../scripts) to run
+  * **quickbmsarchive** *string* The archive file to be processed by the quickbms script
+  * **quickbmsfilespec** *string or [string,...]* A glob pattern of files to extract from the archive, or a list of patterns
+  * **filterfilespec** *string* A glob pattern of already extracted files to filter, removing those shorter than `--minduration`, not matching `filterincludespec`, or matching `filterexcludespec`
+  * **filterincludespec** *string or [string,...]* A pattern, matched against paths relative to the game's output folder, of `filterfilespec` files to keep, or a list of patterns. Optional, defaults to all files
+  * **filterexcludespec** *string or [string,...]* A pattern, matched against paths relative to the game's output folder, of `filterfilespec` files to remove, or a list of patterns
+  * **flattenfilespec** *string* A glob pattern of already extracted files to move to the top of the game's output folder. Matching directories are removed once empty
 
 ### Python Files
 
