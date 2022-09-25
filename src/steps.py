@@ -4,8 +4,6 @@ import subprocess
 import sys
 
 from pathlib import Path
-from UnityPy.enums.ClassIDType import ClassIDType
-from UnityPy.tools.extractor import extract_assets
 from zipfile import ZipFile
 
 import file_util
@@ -132,6 +130,12 @@ class XwbfileStep(Step):
 
 class AssetsfileStep(Step):
     def execute(self, config, args, gameconfig):
+        try:
+            from UnityPy.enums.ClassIDType import ClassIDType
+            from UnityPy.tools.extractor import extract_assets
+        except:
+            print("warning: UnityPy is not installed, skipping assetsfile step", file=sys.stderr)
+            return
         # TODO support image assets to find album art
         # TODO support video assets for music videos and audio extraction
         def asset_filter(obj):
