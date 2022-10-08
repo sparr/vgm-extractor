@@ -18,7 +18,7 @@ YAML files describe how to extract music from the game, using a variety of commo
 * **game_name** *string* The full name of the game, suitable for metadata tagging. Optional, defaults to filename
 * **game_folder** *string or [string,...]* The name of the game directory under steamapps/common or Program Files or similar, or a list of names from which the first one found will be used. Optional, defaults to filename
 * **extract_steps** *[]* Steps to be taken in order to extract music from the game folder
-  * **filespec** *string or [string,...]* A glob pattern (like "music/*.mp3") of files to copy, or a list of patterns from which only the first one will be used (with `--format`, the first one with that extension and any matches)
+  * **filespec** *string or [string,...]* A glob pattern (like "music/*.mp3") of files to copy, or a list of patterns which will all be used (with `--format`, only those with that extension and any matches)
   * **strip_glob_path** *string* Disable the default behavior of putting all the files in the same directory, stripping only the directory(s) specified in this option
   * **python** *string* The name of a function in the matching python module to be run
   * **tag_filespec** *string* A glob pattern of files to apply id3 album tags to based on the game name
@@ -28,7 +28,7 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **zipfile** *string* A zip file to be unzipped
   * **zipfilespec** *string or [string,...]* A glob pattern of files to extract from the zip file in the same step, or a list of patterns
   * **zipexcludespec** *string or [string,...]* A glob pattern of files in the zip file not to extract, or a list of patterns
-  * **assetsfile** *string* A Unity `.assets` file from which to extract audio clips
+  * **assetsfile** *string or [string,...]* A Unity `.assets` file from which to extract audio clips, or a list of files
   * **assetsfilespec** *string or [string,...]* A glob pattern of asset names to extract, or a list of patterns
   * **assetsexcludespec** *string or [string,...]* A glob pattern of asset names not to extract, or a list of patterns
   * **quickbmsscript** *string* The name of a quickbms script in [src/scripts](../scripts) to run
