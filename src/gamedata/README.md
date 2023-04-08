@@ -38,6 +38,7 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **filterincludespec** *string or [string,...]* A pattern, matched against paths relative to the game's output folder, of `filterfilespec` files to keep, or a list of patterns. Optional, defaults to all files
   * **filterexcludespec** *string or [string,...]* A pattern, matched against paths relative to the game's output folder, of `filterfilespec` files to remove, or a list of patterns
   * **flattenfilespec** *string* A glob pattern of already extracted files to move to the top of the game's output folder. Matching directories are removed once empty
+  * **icoextract** *string or {filename: string, index: int}* An exe file from which to extract an icon with icoextract, or the exe file and the index of the icon within it
 
 ### Python Files
 
