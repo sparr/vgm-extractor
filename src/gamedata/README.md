@@ -28,7 +28,7 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **zipfile** *string* A zip file to be unzipped
   * **zipfilespec** *string or [string,...]* A glob pattern of files to extract from the zip file in the same step, or a list of patterns
   * **zipexcludespec** *string or [string,...]* A glob pattern of files in the zip file not to extract, or a list of patterns
-  * **assetsfile** *string or [string,...]* A Unity `.assets` file from which to extract audio clips, or a list of files
+  * **assetsfile** *string or [string,...]* A Unity `.assets` file from which to extract audio clips and textures, or a list of files
   * **assetsfilespec** *string or [string,...]* A glob pattern of asset names to extract, or a list of patterns
   * **assetsexcludespec** *string or [string,...]* A glob pattern of asset names not to extract, or a list of patterns
   * **quickbmsscript** *string* The name of a quickbms script in [src/scripts](../scripts) to run
