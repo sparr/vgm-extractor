@@ -23,7 +23,7 @@ Example:
 
 ### Python
 
-This script requires some python modules described in the [Pipfile](Pipfile), which you can install via `pipenv install` or `pip install -r $(pipenv requirements)`
+This script requires Python 3.10 or later and some python modules described in the [Pipfile](Pipfile), which you can install via `pipenv install` or `pip install -r $(pipenv requirements)`
 
 ### Third Party Tools
 
