@@ -41,6 +41,7 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **icoextract** *string or {filename: string, index: int}* An exe file from which to extract an icon with icoextract, or the exe file and the index of the icon within it
   * **bsafile** *string* A Bethesda `.bsa` archive to be unpacked with BSAFileExtractor.py
   * **bsafilespec** *string or [string,...]* The path of a file or folder (like "music/") to extract from the BSA archive, or a list of paths. Wildcards are not supported
+  * **bankfile** *string* An FMOD `.bank` file to be unpacked with FModBankParser.Demo
 
 All paths in gamedata are relative to the `game_folder`, so you don't have to specify it repeatedly in fields like `zipfile` or `filespec`.
 
