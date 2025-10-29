@@ -39,6 +39,8 @@ YAML files describe how to extract music from the game, using a variety of commo
   * **filterexcludespec** *string or [string,...]* A pattern, matched against paths relative to the game's output folder, of `filterfilespec` files to remove, or a list of patterns
   * **flattenfilespec** *string* A glob pattern of already extracted files to move to the top of the game's output folder. Matching directories are removed once empty
   * **icoextract** *string or {filename: string, index: int}* An exe file from which to extract an icon with icoextract, or the exe file and the index of the icon within it
+  * **bsafile** *string* A Bethesda `.bsa` archive to be unpacked with BSAFileExtractor.py
+  * **bsafilespec** *string or [string,...]* The path of a file or folder (like "music/") to extract from the BSA archive, or a list of paths. Wildcards are not supported
 
 All paths in gamedata are relative to the `game_folder`, so you don't have to specify it repeatedly in fields like `zipfile` or `filespec`.
 
