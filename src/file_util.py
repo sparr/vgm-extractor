@@ -19,11 +19,12 @@ def tag(file, gamename, suffix = ""):
 
 
 def file_func(func, src, dst, overwrite = False):
-    if Path(dst).is_dir():
-        dst = Path(dst).joinpath(Path(src).name)
+    dst = Path(dst)
+    if dst.is_dir():
+        dst = dst.joinpath(Path(src).name)
     else:
-        if not (Path(dst).parent.is_dir()):
-            os.makedirs(Path(dst).parent, exist_ok=True)
+        if not dst.parent.is_dir():
+            os.makedirs(dst.parent, exist_ok=True)
     if not overwrite and dst.exists():
         # do not overwrite existing files
         raise FileExistsError
