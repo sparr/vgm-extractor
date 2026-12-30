@@ -118,16 +118,16 @@ class ZipfileStep(Step):
             Path(gameconfig.game_folder.joinpath(self.step["zipfile"])), "r"
         ) as zipfile:
             for filename in zipfile.namelist():
+                if zipfile.getinfo(filename).is_dir():
+                    # directory entries are not files to extract
+                    continue
                 if apply_filespecs(filename, self.step["zipfilespec"], self.step.get("zipexcludespec", None)):
-                    if (
-                        args.overwrite
-                        or not gameconfig.output_game_path.joinpath(filename).exists()
-                    ):
+                    # files are flattened to output_game_path / basename, so check that path
+                    dest = gameconfig.output_game_path / Path(filename).name
+                    if args.overwrite or not dest.exists():
                         zipfile.extract(filename, path=gameconfig.output_game_path)
                         file_util.tag(gameconfig.output_game_path / filename, gameconfig.gamename, args.albumsuffix)
-                        (gameconfig.output_game_path / filename).rename(
-                            gameconfig.output_game_path / Path(filename).name
-                        )
+                        (gameconfig.output_game_path / filename).rename(dest)
                         if args.verbose > 1:
                             print("  " + filename)
         # TODO: eliminate unwanted levels of folder nesting here
